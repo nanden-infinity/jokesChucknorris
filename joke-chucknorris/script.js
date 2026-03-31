@@ -23,35 +23,39 @@ xhr.open('Get', 'https://api.github.com/users/bradtraversy/repos');
 // 		});
 // 	}
 // });
-
-function creteJoke(text = '',fc) {
-
-	
+const btnLoad = document.querySelector('button');
+function creteJoke(text = null, fc) {
 	const result = document.querySelector('.container');
-	// result.appendChild(text);
-	document.querySelector('h2').innerText  = "Loading...";
-	setTimeout(fc, 1000,result);
+	document.querySelector('h2').innerText = 'Loading...';
+	setTimeout(fc, 1000, result);
 }
 const conteudoFinal = document.createElement('div');
 function getJokes() {
 	conteudoFinal.classList.add('conteudoFinal');
 	conteudoFinal.innerHTML = '';
-	if (this.readyState === 4 && this.status === 200) {
-		const data = JSON.parse(this.responseText);
-		const { value, icon_url } = data;
-		const html = `<div class="box-img">
+	xhr.open('Get', 'https://api.chucknorris.io/jokes/random');
+	xhr.addEventListener('readystatechange', function () {
+		if (this.readyState === 4 && this.status === 200) {
+			const data = JSON.parse(this.responseText);
+			const { value, icon_url } = data;
+			const html = `<div class="box-img">
 		<img src="${icon_url}" alt="Chuck Norris">
 		</div>
 		<div class="results">${value}</div>
 		`;
-		conteudoFinal.innerHTML = '';
-		creteJoke(null,function(container){
+			conteudoFinal.innerHTML = '';
+			creteJoke(null, function (container) {
 				document.querySelector('h2').innerText = '';
-			conteudoFinal.innerHTML = html;
-			container.insertBefore(conteudoFinal,container.lastElementChild);
-					
-		 });
-
+				conteudoFinal.innerHTML = html;
+				container.insertBefore(conteudoFinal, container.lastElementChild);
+			});
+		} else {
+			creteJoke('Request failed', function (container) {
+				document.querySelector('h2').innerText = '';
+				conteudoFinal.innerHTML = `<p> Ops... Something went wrong</p>`;
+				container.insertBefore(conteudoFinal, container.lastElementChild);
+			});
+		}
 
 		// result. = `<div class="box-img">
 		//       <img src="${icon_url}" alt="Chuck Norris">
@@ -66,11 +70,8 @@ function getJokes() {
 		// 	const result = document.querySelector('.results');
 		// 	result.lastElementChild.outerHTML += html;
 		// });
-	}
+	});
+		xhr.send();
 }
-
-document.querySelector('button').addEventListener('click', () => {
-	xhr.addEventListener('readystatechange', getJokes);
-	xhr.open('Get', 'https://api.chucknorris.io/jokes/random');
-	xhr.send();
-});
+btnLoad.addEventListener('click', getJokes) 
+document.addEventListener('DOMContentLoaded', getJokes);

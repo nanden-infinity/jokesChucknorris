@@ -92,14 +92,15 @@ h1 {
 		}
 	}
 	.conteudoFinal {
-		transition-delay: .3s;
+		transition-delay: 0.3s;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		width: 100%;
 		margin: 0 auto;
-		text-wrap: balance;
+		width: 100%;
+		padding: 0 10px 2rem;
+
 		overflow-wrap: break-word;
 	}
 }
